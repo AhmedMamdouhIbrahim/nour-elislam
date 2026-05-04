@@ -1,0 +1,130 @@
+<main dir="rtl" class="min-h-screen bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white">
+
+  <!-- Header -->
+  <header class="text-center px-4 pt-14 pb-8">
+    <div class="text-5xl mb-4 animate-float animate-fade-in" aria-hidden="true">🕌</div>
+    <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 animate-fade-in-down">مواقيت الصلاة</h1>
+
+    @if (cityName()) {
+      <p class="text-emerald-300 text-lg flex items-center justify-center gap-2">
+        <span aria-hidden="true">📍</span> {{ cityName() }}
+      </p>
+    }
+
+    <!-- Live Clock -->
+    <div class="mt-4 inline-block bg-white/5 border border-white/10 rounded-2xl px-6 py-3" aria-live="polite" aria-label="الوقت الحالي">
+      <p class="text-3xl font-bold text-emerald-300 tabular-nums tracking-widest">{{ currentTime() }}</p>
+    </div>
+
+    <!-- Dates -->
+    @if (hijriDate()) {
+      <div class="mt-4 flex flex-wrap justify-center gap-3 text-sm">
+        <span class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 px-4 py-1.5 rounded-full">
+          🌙 {{ hijriDate() }}
+        </span>
+        <span class="bg-white/5 border border-white/10 text-white/60 px-4 py-1.5 rounded-full">
+          📅 {{ gregorianDate() }}
+        </span>
+      </div>
+    }
+
+    <!-- Notification Button -->
+    @if (notifStatus() === 'default') {
+      <div class="mt-4">
+        <button
+          (click)="requestNotifications()"
+          class="px-5 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm font-medium transition-all"
+          aria-label="تفعيل تنبيهات الصلاة"
+        >
+          🔔 تفعيل تنبيهات الصلاة
+        </button>
+      </div>
+    }
+    @if (notifStatus() === 'granted') {
+      <p class="mt-3 text-emerald-400 text-xs">🔔 التنبيهات مفعّلة — ستصلك قبل كل صلاة بـ 5 دقائق</p>
+    }
+    @if (notifStatus() === 'denied') {
+      <p class="mt-3 text-white/30 text-xs">🔕 التنبيهات محظورة من إعدادات المتصفح</p>
+    }
+  </header>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="flex flex-col items-center justify-center py-24 gap-4" role="status" aria-label="جاري التحميل">
+      <div class="w-12 h-12 rounded-full border-4 border-emerald-500/30 border-t-emerald-400 animate-spin" aria-hidden="true"></div>
+      <p class="text-emerald-300 text-lg">جاري تحديد موقعك وجلب المواقيت...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="max-w-md mx-auto px-4 py-10 text-center" role="alert">
+      <p class="text-5xl mb-4" aria-hidden="true">⚠️</p>
+      <p class="text-white/80 mb-6">{{ error() }}</p>
+      <button
+        (click)="retry()"
+        class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-300"
+      >
+        إعادة المحاولة
+      </button>
+    </div>
+  }
+
+  <!-- Prayer Times -->
+  @if (!loading() && !error()) {
+    <section class="max-w-lg mx-auto px-4 pb-20 animate-fade-in-up delay-200" aria-label="أوقات الصلاة">
+
+      <ol class="flex flex-col gap-3" role="list">
+        @for (prayer of prayers(); track prayer.name) {
+          <li>
+            <article
+              class="flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all duration-300 card-hover"
+              [class]="isNext(prayer.name)
+                ? 'bg-emerald-500/20 border-emerald-400/60 shadow-lg shadow-emerald-900/50'
+                : 'bg-white/5 border-white/10'"
+              [attr.aria-label]="prayer.nameAr + ' ' + prayer.time"
+            >
+              <!-- Icon -->
+              <span class="text-3xl flex-shrink-0" aria-hidden="true">{{ prayer.icon }}</span>
+
+              <!-- Name -->
+              <div class="flex-1">
+                <p class="font-bold text-lg"
+                  [class]="isNext(prayer.name) ? 'text-emerald-300' : 'text-white'">
+                  {{ prayer.nameAr }}
+                </p>
+                @if (isNext(prayer.name)) {
+                  <p class="text-emerald-400 text-xs mt-0.5 flex items-center gap-1">
+                    <span aria-hidden="true">⏰</span> الصلاة القادمة
+                  </p>
+                }
+              </div>
+
+              <!-- Time -->
+              <div class="text-left flex-shrink-0">
+                <p class="text-2xl font-bold tabular-nums"
+                  [class]="isNext(prayer.name) ? 'text-emerald-300' : 'text-white/90'">
+                  {{ prayer.time }}
+                </p>
+              </div>
+
+              <!-- Next indicator -->
+              @if (isNext(prayer.name)) {
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse-ring flex-shrink-0" aria-hidden="true"></span>
+              }
+            </article>
+          </li>
+        }
+      </ol>
+
+      <!-- Method note -->
+      @if (timezone()) {
+        <p class="text-center text-white/30 text-xs mt-6">
+          المنطقة الزمنية: {{ timezone() }} — طريقة الحساب: رابطة العالم الإسلامي
+        </p>
+      }
+
+    </section>
+  }
+
+</main>

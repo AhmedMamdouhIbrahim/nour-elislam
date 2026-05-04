@@ -1,0 +1,151 @@
+<main dir="rtl" class="min-h-screen bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white">
+
+  <!-- Page Header -->
+  <header class="text-center px-4 pt-14 pb-10">
+    <div class="text-5xl mb-4 animate-float animate-fade-in" aria-hidden="true">📿</div>
+    <h1 class="text-4xl md:text-5xl font-bold text-white mb-3 animate-fade-in-down">الأذكار والأدعية</h1>
+    <p class="text-emerald-300 text-lg max-w-xl mx-auto animate-fade-in delay-200">
+      اضغط على الذكر لتسجيل العدد — سيكتمل تلقائياً عند الوصول للعدد المطلوب
+    </p>
+  </header>
+
+  <!-- Category Grid -->
+  <section class="max-w-5xl mx-auto px-4 pb-10 animate-fade-in-up delay-200" aria-label="تصنيفات الأذكار">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      @for (cat of categories; track cat.id) {
+        <button
+          (click)="selectCategory(cat.id)"
+          [attr.aria-pressed]="selectedCategory() === cat.id"
+          [attr.aria-label]="'عرض ' + cat.title"
+          class="flex flex-col items-center gap-3 p-5 rounded-2xl border transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 card-hover"
+          [class]="selectedCategory() === cat.id
+            ? 'bg-emerald-500 border-emerald-400 shadow-lg scale-[1.02]'
+            : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20'"
+        >
+          <span class="text-4xl" aria-hidden="true">{{ cat.icon }}</span>
+          <span class="text-sm font-semibold text-center leading-snug"
+            [class]="selectedCategory() === cat.id ? 'text-white' : 'text-emerald-200'">
+            {{ cat.title }}
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded-full"
+            [class]="selectedCategory() === cat.id ? 'bg-white/20 text-white' : 'bg-white/10 text-emerald-400'">
+            {{ cat.azkar.length }} ذكر
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Azkar Detail Panel -->
+  @if (getSelected(); as cat) {
+    <section class="max-w-3xl mx-auto px-4 pb-20 animate-fade-in-up" [attr.aria-label]="cat.title">
+
+      <!-- Section Title -->
+      <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
+        <span class="text-3xl" aria-hidden="true">{{ cat.icon }}</span>
+        <h2 class="text-2xl font-bold text-white">{{ cat.title }}</h2>
+        <span class="mr-auto text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full">
+          {{ cat.azkar.length }} ذكر
+        </span>
+      </div>
+
+      <!-- Zikr Cards -->
+      <ol class="flex flex-col gap-5" role="list">
+        @for (zikr of cat.azkar; track $index) {
+          <li>
+            <article
+              (click)="increment(cat.id, $index, zikr.count)"
+              [attr.aria-label]="'اضغط لتسجيل ' + zikr.text"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="increment(cat.id, $index, zikr.count)"
+              (keydown.space)="increment(cat.id, $index, zikr.count)"
+              class="rounded-2xl p-6 border transition-all duration-300 select-none"
+              [class]="isDone(cat.id, $index, zikr.count)
+                ? 'bg-emerald-500/20 border-emerald-400/60 cursor-default'
+                : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-emerald-500/40 cursor-pointer active:scale-[0.98]'"
+            >
+              <!-- Top row: number + source -->
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <span class="w-8 h-8 rounded-full border text-sm font-bold flex items-center justify-center flex-shrink-0 transition-colors duration-300"
+                  [class]="isDone(cat.id, $index, zikr.count)
+                    ? 'bg-emerald-500 border-emerald-400 text-white'
+                    : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'">
+                  @if (isDone(cat.id, $index, zikr.count)) { ✓ } @else { {{ $index + 1 }} }
+                </span>
+                @if (zikr.source) {
+                  <span class="text-xs bg-white/10 text-emerald-300 px-3 py-1 rounded-full border border-white/10">
+                    📚 {{ zikr.source }}
+                  </span>
+                }
+              </div>
+
+              <!-- Zikr Text -->
+              <p class="text-xl md:text-2xl font-medium leading-loose text-right mb-5 transition-colors duration-300"
+                [class]="isDone(cat.id, $index, zikr.count) ? 'text-emerald-300' : 'text-white'">
+                {{ zikr.text }}
+              </p>
+
+              <!-- Progress Bar -->
+              <div class="mb-4" aria-hidden="true">
+                <div class="w-full bg-white/10 rounded-full h-1.5">
+                  <div
+                    class="h-1.5 rounded-full transition-all duration-300"
+                    [class]="isDone(cat.id, $index, zikr.count) ? 'bg-emerald-400' : 'bg-emerald-500'"
+                    [style.width.%]="progress(cat.id, $index, zikr.count)">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Counter Footer -->
+              <footer class="flex items-center justify-between border-t border-white/10 pt-4">
+
+                <!-- Tap hint -->
+                @if (!isDone(cat.id, $index, zikr.count)) {
+                  <span class="text-xs text-white/30 flex items-center gap-1">
+                    <span aria-hidden="true">👆</span> اضغط للعد
+                  </span>
+                } @else {
+                  <span class="text-xs text-emerald-400 flex items-center gap-1">
+                    <span aria-hidden="true">✅</span> اكتمل
+                  </span>
+                }
+
+                <div class="flex items-center gap-3">
+                  <!-- Reset button -->
+                  @if (counters[cat.id][$index] > 0) {
+                    <button
+                      (click)="$event.stopPropagation(); reset(cat.id, $index)"
+                      class="text-xs text-white/30 hover:text-white/60 transition-colors px-2 py-1 rounded-lg hover:bg-white/10"
+                      aria-label="إعادة تعيين العداد"
+                    >
+                      ↺ إعادة
+                    </button>
+                  }
+
+                  <!-- Counter display -->
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-2xl font-bold transition-colors duration-300"
+                      [class]="isDone(cat.id, $index, zikr.count) ? 'text-emerald-400' : 'text-white'">
+                      {{ counters[cat.id][$index] }}
+                    </span>
+                    <span class="text-white/40 text-lg">/</span>
+                    <span class="text-white/50 text-lg">{{ zikr.count }}</span>
+                  </div>
+                </div>
+
+              </footer>
+            </article>
+          </li>
+        }
+      </ol>
+
+    </section>
+  } @else {
+    <div class="text-center py-16 text-emerald-400" role="status" aria-live="polite">
+      <p class="text-5xl mb-4" aria-hidden="true">👆</p>
+      <p class="text-lg">اختر تصنيفاً من الأعلى لعرض الأذكار</p>
+    </div>
+  }
+
+</main>

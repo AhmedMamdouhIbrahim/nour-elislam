@@ -1,0 +1,104 @@
+<main dir="rtl" class="min-h-screen bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white flex flex-col items-center">
+
+  <!-- Header -->
+  <header class="text-center px-4 pt-12 pb-6">
+    <div class="text-5xl mb-3 animate-float animate-fade-in" aria-hidden="true">🧭</div>
+    <h1 class="text-3xl md:text-4xl font-bold text-white mb-1 animate-fade-in-down">اتجاه القبلة</h1>
+    <p class="text-emerald-400 text-sm animate-fade-in delay-100">بوصلة تفاعلية نحو الكعبة المشرفة</p>
+  </header>
+
+  <!-- Loading -->
+  @if (status() === 'loading') {
+    <div class="flex flex-col items-center gap-4 py-20" role="status">
+      <div class="w-12 h-12 rounded-full border-4 border-emerald-500/30 border-t-emerald-400 animate-spin" aria-hidden="true"></div>
+      <p class="text-emerald-300">جاري تحديد موقعك...</p>
+    </div>
+  }
+
+  <!-- No Location -->
+  @if (status() === 'no-location') {
+    <div class="text-center px-6 py-16 max-w-sm" role="alert">
+      <p class="text-5xl mb-4" aria-hidden="true">📍</p>
+      <p class="text-white/80 mb-4">يحتاج الموقع إذن الوصول لموقعك لتحديد اتجاه القبلة</p>
+      <button (click)="getLocation()" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 rounded-xl font-bold transition-colors">
+        السماح بالوصول
+      </button>
+    </div>
+  }
+
+  <!-- No Sensor — static mode -->
+  @if (status() === 'no-sensor' && qiblaAngle() !== null) {
+    <div class="text-center px-4 mb-4 max-w-sm" role="status">
+      <p class="text-amber-400 text-sm bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-2">
+        ⚠️ جهازك لا يدعم البوصلة — يظهر الاتجاه بشكل ثابت
+      </p>
+    </div>
+  }
+
+  <!-- Compass -->
+  @if ((status() === 'ok' || status() === 'no-sensor') && qiblaAngle() !== null) {
+    <section class="flex flex-col items-center px-4 animate-fade-in-up delay-100" aria-label="بوصلة القبلة">
+
+      <!-- Compass Ring -->
+      <div class="relative w-72 h-72 my-4">
+
+        <!-- Outer ring with N/S/E/W -->
+        <div class="absolute inset-0 rounded-full border-2 border-white/10 bg-white/5">
+          <span class="absolute top-2 left-1/2 -translate-x-1/2 text-xs text-white/40 font-bold">N</span>
+          <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs text-white/40 font-bold">S</span>
+          <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-white/40 font-bold">E</span>
+          <span class="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-white/40 font-bold">W</span>
+        </div>
+
+        <!-- Needle -->
+        <div
+          class="absolute inset-0 flex items-center justify-center"
+          [style.transform]="'rotate(' + needleAngle() + 'deg)'"
+          style="transition: transform 0.3s ease"
+          aria-hidden="true"
+        >
+          <!-- Arrow pointing to Qibla -->
+          <svg viewBox="0 0 40 100" class="w-10 h-24" fill="none">
+            <!-- Top (Qibla direction) — green -->
+            <polygon points="20,0 28,50 20,44 12,50" fill="#10b981"/>
+            <!-- Bottom — dark -->
+            <polygon points="20,100 28,50 20,56 12,50" fill="rgba(255,255,255,0.15)"/>
+          </svg>
+        </div>
+
+        <!-- Center dot + Kaaba icon -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-500/40 flex items-center justify-center text-xl">
+            🕋
+          </div>
+        </div>
+      </div>
+
+      <!-- Angle info -->
+      <div class="flex gap-4 mt-2 text-center">
+        <div class="bg-white/5 border border-white/10 rounded-2xl px-5 py-3">
+          <p class="text-2xl font-bold text-emerald-400">{{ qiblaAngle()! | number:'1.0-0' }}°</p>
+          <p class="text-white/40 text-xs mt-0.5">اتجاه القبلة</p>
+        </div>
+        @if (distance() > 0) {
+          <div class="bg-white/5 border border-white/10 rounded-2xl px-5 py-3">
+            <p class="text-2xl font-bold text-emerald-400">{{ distance() | number }}</p>
+            <p class="text-white/40 text-xs mt-0.5">كم من الكعبة</p>
+          </div>
+        }
+      </div>
+
+      <!-- iOS permission button -->
+      @if (status() === 'no-sensor') {
+        <button
+          (click)="requestPermission()"
+          class="mt-6 px-6 py-3 bg-emerald-500 hover:bg-emerald-400 rounded-xl font-bold transition-colors text-sm"
+        >
+          تفعيل البوصلة (iOS)
+        </button>
+      }
+
+    </section>
+  }
+
+</main>

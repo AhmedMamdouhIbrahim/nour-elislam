@@ -1,3 +1,78 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+/* ─── Entrance keyframes ─── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0   rgba(52, 211, 153, 0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(52, 211, 153, 0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ─── Animation classes — kept short and snappy ─── */
+.animate-fade-in-up   { animation: fade-in-up   0.25s ease-out both; }
+.animate-fade-in-down { animation: fade-in-down  0.2s  ease-out both; }
+.animate-fade-in      { animation: fade-in       0.2s  ease-out both; }
+.animate-scale-in     { animation: scale-in      0.2s  ease-out both; }
+.animate-float        { animation: float         3.5s  ease-in-out infinite; }
+.animate-pulse-ring   { animation: pulse-ring    2s    ease-out infinite; }
+
+/* ─── Stagger delays — tight ─── */
+.delay-100 { animation-delay: 0.05s; }
+.delay-200 { animation-delay: 0.10s; }
+.delay-300 { animation-delay: 0.15s; }
+.delay-400 { animation-delay: 0.20s; }
+.delay-500 { animation-delay: 0.25s; }
+.delay-600 { animation-delay: 0.30s; }
+.delay-700 { animation-delay: 0.35s; }
+.delay-800 { animation-delay: 0.40s; }
+
+/* ─── Skeleton shimmer ─── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.05) 25%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.05) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: 0.75rem;
+}
+
+/* ─── Card hover lift ─── */
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+}

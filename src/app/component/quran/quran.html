@@ -1,0 +1,172 @@
+<main dir="rtl" class="min-h-screen bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white">
+
+  <!-- Header -->
+  <header class="text-center px-4 pt-14 pb-8">
+    <div class="text-5xl mb-4 animate-float animate-fade-in" aria-hidden="true">📖</div>
+    <h1 class="text-4xl md:text-5xl font-bold text-white mb-3 animate-fade-in-down">القرآن الكريم</h1>
+    <p class="text-emerald-300 text-lg animate-fade-in delay-200">١١٤ سورة — اضغط على السورة لقراءتها</p>
+  </header>
+
+  <!-- Search & Filter -->
+  <section class="max-w-3xl mx-auto px-4 pb-8 animate-fade-in-up delay-200" aria-label="بحث وتصفية">
+    <div class="flex flex-col sm:flex-row gap-3">
+
+      <!-- Search -->
+      <div class="relative flex-1">
+        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 text-lg" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          [(ngModel)]="searchQuery"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="ابحث باسم السورة أو رقمها..."
+          class="w-full bg-white/5 border border-white/10 rounded-xl pr-10 pl-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-colors"
+          aria-label="بحث في سور القرآن"
+        />
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex gap-2 bg-white/5 border border-white/10 rounded-xl p-1" role="group" aria-label="تصفية حسب النوع">
+        @for (type of ['الكل', 'مكية', 'مدنية']; track type) {
+          <button
+            (click)="filterType.set($any(type))"
+            [attr.aria-pressed]="filterType() === type"
+            class="flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 focus:outline-none"
+            [class]="filterType() === type
+              ? 'bg-emerald-500 text-white shadow'
+              : 'text-emerald-300 hover:text-white hover:bg-white/10'"
+          >
+            {{ type }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <p class="text-emerald-400/70 text-sm mt-3 text-right" aria-live="polite">
+      {{ filtered().length }} سورة
+    </p>
+  </section>
+
+  <!-- Surah List -->
+  <section class="max-w-3xl mx-auto px-4 pb-20 animate-fade-in-up delay-300" aria-label="قائمة السور">
+    <ol class="flex flex-col gap-2" role="list">
+      @for (surah of filtered(); track surah.number) {
+        <li>
+          <button
+            (click)="openSurah(surah)"
+            class="w-full flex items-center gap-4 px-4 py-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-500/40 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-emerald-400 text-right card-hover"
+            [attr.aria-label]="'فتح سورة ' + surah.name"
+          >
+            <!-- Number Badge -->
+            <span class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-300 font-bold text-sm group-hover:bg-emerald-500/30 transition-colors">
+              {{ surah.number }}
+            </span>
+
+            <!-- Name -->
+            <div class="flex-1 text-right">
+              <p class="text-white font-bold text-lg leading-tight group-hover:text-emerald-300 transition-colors">
+                {{ surah.name }}
+              </p>
+              <p class="text-white/40 text-xs mt-0.5">{{ surah.nameEn }}</p>
+            </div>
+
+            <!-- Meta -->
+            <div class="flex flex-col items-end gap-1 flex-shrink-0">
+              <span class="text-xs px-2 py-0.5 rounded-full border"
+                [class]="surah.type === 'مكية'
+                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                  : 'bg-blue-500/10 border-blue-500/30 text-blue-300'">
+                {{ surah.type }}
+              </span>
+              <span class="text-white/40 text-xs">{{ surah.verses }} آية</span>
+            </div>
+
+            <!-- Arrow -->
+            <span class="text-white/20 group-hover:text-emerald-400 transition-colors text-lg mr-1" aria-hidden="true">←</span>
+          </button>
+        </li>
+      }
+
+      @if (filtered().length === 0) {
+        <li class="text-center py-16 text-emerald-400" role="status">
+          <p class="text-4xl mb-3" aria-hidden="true">🔍</p>
+          <p>لا توجد نتائج للبحث</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- Surah Modal -->
+  @if (selectedSurah(); as surah) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      role="dialog"
+      [attr.aria-label]="'سورة ' + surah.name"
+      aria-modal="true"
+      (click)="closeSurah()"
+    >
+      <div
+        class="bg-emerald-950 border border-emerald-700/50 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-scale-in"
+        (click)="$event.stopPropagation()"
+      >
+        <!-- Modal Header -->
+        <div class="bg-gradient-to-l from-emerald-800 to-emerald-900 px-6 py-5 flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-bold text-white">سورة {{ surah.name }}</h2>
+            <p class="text-emerald-300 text-sm mt-0.5">{{ surah.nameEn }}</p>
+          </div>
+          <button
+            (click)="closeSurah()"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            aria-label="إغلاق"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 py-6">
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+              <p class="text-2xl font-bold text-emerald-400">{{ surah.number }}</p>
+              <p class="text-white/50 text-xs mt-1">رقم السورة</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+              <p class="text-2xl font-bold text-emerald-400">{{ surah.verses }}</p>
+              <p class="text-white/50 text-xs mt-1">عدد الآيات</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+              <p class="text-lg font-bold"
+                [class]="surah.type === 'مكية' ? 'text-amber-400' : 'text-blue-400'">
+                {{ surah.type }}
+              </p>
+              <p class="text-white/50 text-xs mt-1">نوع السورة</p>
+            </div>
+          </div>
+
+          <!-- Basmala -->
+          @if (surah.number !== 9) {
+            <p class="text-center text-emerald-200 text-lg mb-6 font-medium">
+              بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+            </p>
+          }
+
+          <!-- Open Button -->
+          <a
+            [href]="surahUrl(surah.number)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+            [attr.aria-label]="'قراءة سورة ' + surah.name + ' على موقع quran.com'"
+          >
+            <span aria-hidden="true">📖</span>
+            اقرأ السورة كاملة
+          </a>
+        </div>
+      </div>
+    </div>
+  }
+
+</main>

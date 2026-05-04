@@ -1,0 +1,98 @@
+<main dir="rtl" class="min-h-screen bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 text-white overflow-hidden">
+
+  <!-- Hero Section -->
+  <section class="relative flex flex-col items-center justify-center text-center px-4 py-24">
+
+    <!-- Animated background rings -->
+    <div class="absolute w-[400px] h-[400px] rounded-full border border-emerald-500/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-[spin_30s_linear_infinite] pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute w-[600px] h-[600px] rounded-full border border-emerald-500/5 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-[spin_50s_linear_infinite_reverse] pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute w-[800px] h-[800px] rounded-full border border-emerald-500/[0.03] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Floating crescent -->
+    <div class="text-7xl mb-6 animate-float animate-fade-in" aria-hidden="true">☪️</div>
+
+    <!-- Welcome heading -->
+    <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight animate-fade-in-up delay-100">
+      مرحباً بك في <span class="text-emerald-400">نور الإسلام</span>
+    </h1>
+
+    <!-- Basmala -->
+    <p class="text-2xl md:text-3xl text-emerald-300 font-semibold mb-6 tracking-wide animate-fade-in-up delay-200">
+      بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+    </p>
+
+    <p class="text-base md:text-lg text-emerald-200 max-w-xl leading-relaxed mb-10 animate-fade-in-up delay-300">
+      موقعك الإسلامي الشامل للقرآن الكريم، الأذكار اليومية، ومواقيت الصلاة — في مكان واحد.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-wrap justify-center gap-4 animate-fade-in-up delay-400">
+      <a routerLink="/quran"
+        class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-0.5"
+        aria-label="اذهب إلى القرآن الكريم">
+        📖 القرآن الكريم
+      </a>
+      <a routerLink="/azkar"
+        class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition-all duration-200 hover:-translate-y-0.5"
+        aria-label="اذهب إلى الأذكار">
+        📿 الأذكار
+      </a>
+      <a routerLink="/salaty"
+        class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 transition-all duration-200 hover:-translate-y-0.5"
+        aria-label="اذهب إلى مواقيت الصلاة">
+        🕌 صلاتي
+      </a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="max-w-5xl mx-auto px-4 pb-20" aria-labelledby="features-heading">
+    <h2 id="features-heading" class="text-center text-2xl md:text-3xl font-bold text-emerald-300 mb-12 animate-fade-in-up delay-200">
+      ماذا يقدم الموقع؟
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <article class="card-hover bg-white/5 border border-emerald-700/40 rounded-2xl p-6 text-center animate-fade-in-up delay-300">
+        <div class="text-5xl mb-4 animate-float" aria-hidden="true">📖</div>
+        <h3 class="text-xl font-bold text-white mb-2">القرآن الكريم</h3>
+        <p class="text-emerald-300 text-sm leading-relaxed">تصفح سور القرآن الكريم كاملةً بواجهة سهلة وجميلة.</p>
+      </article>
+      <article class="card-hover bg-white/5 border border-emerald-700/40 rounded-2xl p-6 text-center animate-fade-in-up delay-300">
+        <div class="text-5xl mb-4 animate-float delay-100" aria-hidden="true">📿</div>
+        <h3 class="text-xl font-bold text-white mb-2">الأذكار اليومية</h3>
+        <p class="text-emerald-300 text-sm leading-relaxed">أذكار الصباح والمساء والأدعية المأثورة في متناول يدك.</p>
+      </article>
+      <article class="card-hover bg-white/5 border border-emerald-700/40 rounded-2xl p-6 text-center animate-fade-in-up delay-300">
+        <div class="text-5xl mb-4 animate-float delay-200" aria-hidden="true">🕌</div>
+        <h3 class="text-xl font-bold text-white mb-2">مواقيت الصلاة</h3>
+        <p class="text-emerald-300 text-sm leading-relaxed">أوقات الصلاة الخمس بدقة حسب موقعك الجغرافي.</p>
+      </article>
+      <article class="card-hover bg-white/5 border border-emerald-700/40 rounded-2xl p-6 text-center animate-fade-in-up delay-400">
+        <div class="text-5xl mb-4 animate-float delay-100" aria-hidden="true">🔵</div>
+        <h3 class="text-xl font-bold text-white mb-2">المسبحة الرقمية</h3>
+        <p class="text-emerald-300 text-sm leading-relaxed">سبّح واذكر الله بمسبحة تفاعلية مع اهتزاز وإحصائيات.</p>
+      </article>
+      <article class="card-hover bg-white/5 border border-emerald-700/40 rounded-2xl p-6 text-center animate-fade-in-up delay-400">
+        <div class="text-5xl mb-4 animate-float delay-200" aria-hidden="true">✅</div>
+        <h3 class="text-xl font-bold text-white mb-2">ورد اليوم</h3>
+        <p class="text-emerald-300 text-sm leading-relaxed">تتبع أذكارك وصلواتك اليومية — يتجدد كل يوم تلقائياً.</p>
+      </article>
+      <article class="card-hover bg-white/5 border border-emerald-700/40 rounded-2xl p-6 text-center animate-fade-in-up delay-400">
+        <div class="text-5xl mb-4 animate-float delay-300" aria-hidden="true">🧭</div>
+        <h3 class="text-xl font-bold text-white mb-2">اتجاه القبلة</h3>
+        <p class="text-emerald-300 text-sm leading-relaxed">بوصلة تفاعلية تحدد اتجاه الكعبة المشرفة بدقة.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Ayah Banner -->
+  <section class="bg-emerald-950/60 border-t border-emerald-700/30 py-12 px-4 text-center animate-fade-in delay-300" aria-label="آية قرآنية">
+    <blockquote class="max-w-2xl mx-auto">
+      <p class="text-xl md:text-2xl text-emerald-200 font-semibold leading-loose mb-3">
+        ﴿ إِنَّ هَذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾
+      </p>
+      <footer class="text-emerald-400 text-sm">سورة الإسراء — الآية ٩</footer>
+    </blockquote>
+  </section>
+
+</main>

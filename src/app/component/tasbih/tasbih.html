@@ -1,0 +1,114 @@
+<main dir="rtl" class="min-h-screen bg-gradient-to-b from-emerald-950 via-emerald-900 to-slate-900 text-white flex flex-col">
+
+  <!-- Header -->
+  <header class="text-center px-4 pt-12 pb-6">
+    <h1 class="text-3xl md:text-4xl font-bold text-white mb-1 animate-fade-in-down">المسبحة الرقمية</h1>
+    <p class="text-emerald-400 text-sm animate-fade-in delay-100">اضغط على الدائرة أو اضغط Space</p>
+  </header>
+
+  <!-- Preset Selector -->
+  <section class="max-w-lg mx-auto w-full px-4 mb-6 animate-fade-in-up delay-100" aria-label="اختر الذكر">
+    <div class="flex flex-wrap gap-2 justify-center">
+      @for (p of presets; track $index) {
+        <button
+          (click)="applyPreset($index)"
+          class="px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-150"
+          [class]="selectedPreset() === $index
+            ? 'bg-emerald-500 border-emerald-400 text-white'
+            : 'bg-white/5 border-white/10 text-emerald-300 hover:bg-white/10'"
+          [attr.aria-pressed]="selectedPreset() === $index"
+        >
+          {{ p.label }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Main Counter -->
+  <section class="flex-1 flex flex-col items-center justify-center px-4 animate-fade-in-up delay-200" aria-label="عداد التسبيح">
+
+    <!-- SVG Ring -->
+    <button
+      (click)="tap()"
+      [disabled]="count() >= target()"
+      class="relative w-56 h-56 rounded-full focus:outline-none focus:ring-4 focus:ring-emerald-400/50 group"
+      [attr.aria-label]="'عدد التسبيح ' + count() + ' من ' + target()"
+    >
+      <!-- Background circle -->
+      <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+        <circle
+          cx="100" cy="100" r="90"
+          fill="none"
+          stroke="#10b981"
+          stroke-width="10"
+          stroke-linecap="round"
+          [attr.stroke-dasharray]="circumference"
+          [attr.stroke-dashoffset]="strokeDashoffset()"
+          style="transition: stroke-dashoffset 0.2s ease"
+        />
+      </svg>
+
+      <!-- Inner content -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center rounded-full transition-all duration-150"
+        [class]="justCompleted()
+          ? 'bg-emerald-500/30 scale-95'
+          : count() >= target()
+            ? 'bg-emerald-500/20'
+            : 'bg-white/5 group-hover:bg-white/10 group-active:scale-95'">
+
+        @if (justCompleted()) {
+          <span class="text-5xl animate-scale-in" aria-hidden="true">✅</span>
+          <p class="text-emerald-300 font-bold mt-1 text-sm">اكتمل!</p>
+        } @else if (count() >= target()) {
+          <span class="text-5xl" aria-hidden="true">🎉</span>
+          <p class="text-emerald-300 font-bold mt-1 text-sm">اكتمل!</p>
+        } @else {
+          <span class="text-6xl font-bold text-white tabular-nums">{{ count() }}</span>
+          <span class="text-emerald-400 text-sm mt-1">من {{ target() }}</span>
+        }
+      </div>
+    </button>
+
+    <!-- Label -->
+    <p class="mt-6 text-xl font-semibold text-emerald-200">{{ label() }}</p>
+
+    <!-- Actions -->
+    <div class="flex gap-3 mt-6">
+      <button
+        (click)="reset()"
+        class="px-5 py-2.5 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-sm font-medium transition-all"
+        aria-label="إعادة تعيين العداد"
+      >
+        ↺ إعادة
+      </button>
+
+      <button
+        (click)="vibrate.update(v => !v)"
+        class="px-5 py-2.5 rounded-xl text-sm font-medium border transition-all"
+        [class]="vibrate()
+          ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+          : 'bg-white/5 border-white/10 text-white/40'"
+        [attr.aria-pressed]="vibrate()"
+        aria-label="تفعيل الاهتزاز"
+      >
+        📳 اهتزاز
+      </button>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="max-w-lg mx-auto w-full px-4 pb-12 mt-6" aria-label="الإحصائيات">
+    <div class="grid grid-cols-2 gap-3">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+        <p class="text-2xl font-bold text-emerald-400">{{ totalSessions() }}</p>
+        <p class="text-white/50 text-xs mt-1">جلسات مكتملة</p>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+        <p class="text-2xl font-bold text-emerald-400">{{ count() }}</p>
+        <p class="text-white/50 text-xs mt-1">العدد الحالي</p>
+      </div>
+    </div>
+  </section>
+
+</main>
